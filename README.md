@@ -1,88 +1,54 @@
-# devforge-doom-template
+# DOOM-MIND — Autonomous Spatially Intelligent DOOM Agent
 
-Starter template for **Yugaantar 2026 · DevForge — Track 1: "Can It Play DOOM?"**
+**Competition:** Yugaantar 2026 · DevForge — Track 1: *"Can It Play DOOM?"*
 
-> For decades, *"Can it run DOOM?"* was the ultimate hardware test. Now: **can your neural network
-> actually play DOOM?** Train an agent that plays unseen levels **zero-shot**: survive ambushes,
-> navigate multi-room layouts, find keycards, unlock doors and reach the exit.
+DOOM-MIND is a modular Deep Reinforcement Learning system built atop the official `doom_env` ViZDoom wrapper for zero-shot generalization on unseen, partially observable DOOM levels.
 
-No dataset is provided. Your agent learns by interacting with the engine.
+## Key Capabilities (Developer 2 Infrastructure + Integration Ready for Developer 1)
 
-## Quickstart
+- **Official `doom_env` Integration (`environments/`)**: Exact contract-compliant environment factory, schema validator, shared ego-centric observation preprocessor, and synchronous/multiprocess vectorized environment runners (`SyncVectorDoomEnv`, `SubprocVectorDoomEnv`).
+- **Curated Multi-Category Map Suite & Procedural Generator (`maps/`, `environments/procedural_maps.py`)**: 66 validated maps spanning 5 categories (**Combat**, **Navigation**, **Multi-Room Exploration**, **Keycard Progression**, **Full Gauntlet**) with strictly disjoint `train`, `val`, and `test` seed splits (`maps/map_manifest.json`).
+- **Curriculum & Training Infrastructure (`training/`)**: Metric-driven 6-stage curriculum with replay mixing (`curriculum.py`), permitted `privileged_state()` training reward shaping (`rewards.py`), resumable local/Google Drive checkpointing (`checkpoints.py`), and a pluggable training orchestrator (`train.py`).
+- **Held-Out Evaluation & Generalization (`evaluation/`)**: Tracks combat, exploration, door/key progression, exit rate, and per-step latency (`evaluate.py`, `metrics.py`, `generalization.py`).
+- **Google Colab T4 Pipeline (`notebooks/DOOM_MIND_TRAINING.ipynb`)**: Self-contained 14-section training & evaluation notebook.
+- **Competition Submission (`submission/`)**: Lightweight, offline `DoomAgent` (`submission/agent.py`, `submission/model.py`) passing `validate.py` well within the 40 ms step budget (~0.5 ms p50 locally).
 
-1. Click **"Use this template"** on GitHub to create your team's (public) repository.
-2. Set up the environment (Python 3.13, [uv](https://docs.astral.sh/uv/)):
+## Setup
 
-   ```bash
-   uv sync                 # installs vizdoom, gymnasium and the official wrapper (env/) in editable mode
-   uv run python validate.py
-   ```
-
-   Or use the official image, which is exactly what the scorer runs:
-
-   ```bash
-   docker build -t devforge-doom .            # or: docker pull <official image tag, announced>
-   python validate.py --docker --image devforge-doom   # installs requirements.txt, then runs sandboxed like the scorer
-   ```
-
-3. Replace the random baseline in `submission/agent.py` with your trained agent.
-4. Put weights in `submission/weights/` (Git LFS) and training code in `training/`.
-5. Run `python validate.py --docker` and submit your repo URL.
-
-**Platforms:** Linux (x86-64/ARM), macOS on Apple Silicon (macOS 15+) and Windows (x86-64) all
-work with `uv sync` and `validate.py`. Intel Macs have no `vizdoom` 1.3.3 wheel: use Docker or a
-Linux machine. Evaluation runs on Linux, so `validate.py --docker` is the closest check.
-
-## Repository layout
-
-```
-env/                  official ViZDoom Gymnasium wrapper (doom_env): spaces, sensors, protocol, limits
-maps/                 one small test map (NOT an evaluation map); bring your own for training
-submission/agent.py   your DoomAgent: the evaluation entry point
-submission/weights/   model weights (Git LFS)
-training/             your training pipeline
-validate.py           run before submitting
-tests/                tests for the wrapper and validator (uv run pytest)
-docs/                 contract, rules, submission guide, evaluation details
+```bash
+uv sync
 ```
 
-## Using the environment
+## Quick Commands
 
-```python
-from doom_env import make_env
+```bash
+# 1. Regenerate & validate the 66-map curated suite
+uv run python -m environments.map_registry
 
-env = make_env("maps/two_rooms.wad")     # test map; use your own maps for training
-obs, info = env.reset(seed=0)
-obs, reward, terminated, truncated, info = env.step(env.action_space.sample())
+# 2. Run Developer 2 unit & integration tests
+uv run python -m pytest tests/test_environment.py tests/test_observations.py tests/test_agent.py tests/test_reset.py tests/test_curriculum_and_eval.py -v
+
+# 3. Run smoke training (automatically delegates to Developer 1 modules if present)
+uv run python -m training.train --total-steps 4096 --num-envs 2 --checkpoint-dir checkpoints/smoke
+
+# 4. Evaluate on held-out validation maps
+uv run python -m evaluation.evaluate --splits val --device cpu
+
+# 5. Validate official submission compliance
+uv run python validate.py --map maps/two_rooms.wad --map maps/progression/val_progression_00_s5300.wad
 ```
-
-Observations are a dict of `rgb`, `depth`, `vitals`, `rays` and `visible_entities`, all
-ego-centric and partially observable. See [docs/CONTRACT.md](docs/CONTRACT.md).
-The wrapper's `reward` is a basic default for convenience. Shape your own reward for training.
-
-**Compute tip:** training only on raw pixels is expensive. The `rays`, `visible_entities` and
-`vitals` signals run thousands of steps per second on a CPU. Hybrid pixel + spatial models are welcome.
-
-## Hardware at evaluation
-
-One NVIDIA **RTX 3090 (24 GB)** shared between evaluation workers. Each agent gets **2 GB VRAM,
-8 GB RAM and 1 CPU thread**, so keep models compact and inference fast
-(see [hardware](docs/EVALUATION.md#hardware) and [timeouts](docs/EVALUATION.md#timeouts)).
-`validate.py` runs your agent under the same CPU/RAM limits and reports GPU memory.
 
 ## Documentation
 
-| Doc | What's inside |
-| --- | --- |
-| [docs/CONTRACT.md](docs/CONTRACT.md) | Observation/action spaces and the `DoomAgent` interface |
-| [docs/RULES.md](docs/RULES.md) | Ground rules: what's allowed, what gets you disqualified |
-| [docs/SUBMISSION.md](docs/SUBMISSION.md) | Submission checklist, Git LFS, 1 GB limit, `requirements.txt` |
-| [docs/EVALUATION.md](docs/EVALUATION.md) | Map tiers, scoring categories, timeouts, replays |
+- [Architecture & Dev-1 Integration Contract](docs/ARCHITECTURE.md)
+- [Training, Curriculum & Reward Shaping](docs/TRAINING.md)
+- [Curated & Procedural Maps](docs/MAPS.md)
+- [Experiments & Benchmarks](docs/EXPERIMENTS.md)
+- [Two-Page Project Brief (PDF)](docs/DOOM_MIND_Project_Brief.pdf)
+- Official competition docs: [CONTRACT.md](docs/CONTRACT.md), [EVALUATION.md](docs/EVALUATION.md), [RULES.md](docs/RULES.md), [SUBMISSION.md](docs/SUBMISSION.md)
 
-## Rules in one minute
+## Known Limitations & Current Status
 
-- Actions must come from **trained neural parameters**: no rule trees, no `A*`/Dijkstra, no `atan2` aimbots,
-  no unmodified off-the-shelf SB3.
-- Change anything you want **during training**. Evaluation uses the **vanilla engine**, the
-  official wrapper and **unseen maps**.
-- Create the repo during the hackathon. Libraries are fine; the core architecture and training must be yours.
+- Developer 2's environment, procedural map generation, curriculum, reward shaping, checkpointing, evaluation, Colab notebook, and `DoomAgent` submission wrapper are implemented and verified.
+- Full multi-million-step Google Colab Tesla T4 training with Developer 1's spatial attention, GRU/episodic memory, and RND curiosity modules (`models/`, `algorithms/`) has not yet been executed; the bundled `submission/weights/baseline_model.pt` is a 640-step smoke-tested baseline verifying end-to-end training and submission compatibility.
+- Template `Dockerfile` remains in the repo for local `validate.py --docker` checks; verify submission rules regarding removing `Dockerfile` prior to final deadline push.

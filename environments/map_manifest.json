@@ -1,0 +1,1608 @@
+{
+  "version": "1.0",
+  "count": 66,
+  "maps": [
+    {
+      "map_id": "smoke_two_rooms",
+      "wad_path": "maps/two_rooms.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 1,
+      "split": "smoke",
+      "episode_ticks": 2100,
+      "seed": null,
+      "source": "Official Starter Template",
+      "license": "Template License",
+      "validation_status": "passed",
+      "num_sectors": 4,
+      "num_doors": 1,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_basic",
+      "wad_path": "vizdoom://scenarios/basic.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 600,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 1,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_defend_line",
+      "wad_path": "vizdoom://scenarios/defend_the_line.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 1400,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 1,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_defend_center",
+      "wad_path": "vizdoom://scenarios/defend_the_center.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 1400,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 1,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_deadly_corridor",
+      "wad_path": "vizdoom://scenarios/deadly_corridor.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 3,
+      "split": "val",
+      "episode_ticks": 1400,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 3,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_take_cover",
+      "wad_path": "vizdoom://scenarios/take_cover.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 1400,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 1,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_predict_pos",
+      "wad_path": "vizdoom://scenarios/predict_position.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 1000,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 7,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_health_gather",
+      "wad_path": "vizdoom://scenarios/health_gathering.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 1400,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 1,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_health_supreme",
+      "wad_path": "vizdoom://scenarios/health_gathering_supreme.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 1400,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 1,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "vd_my_way_home",
+      "wad_path": "vizdoom://scenarios/my_way_home.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 2100,
+      "seed": null,
+      "source": "ViZDoom Scenarios",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 18,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "fd2_map01",
+      "wad_path": "builtin://freedoom2.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": null,
+      "source": "Freedoom Phase 2",
+      "license": "BSD-3-Clause",
+      "validation_status": "passed",
+      "num_sectors": 211,
+      "num_doors": 6,
+      "num_locked_doors": 0,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "fd2_map02",
+      "wad_path": "builtin://freedoom2.wad",
+      "map_name": "MAP02",
+      "category": "progression",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": null,
+      "source": "Freedoom Phase 2",
+      "license": "BSD-3-Clause",
+      "validation_status": "passed",
+      "num_sectors": 227,
+      "num_doors": 11,
+      "num_locked_doors": 4,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "fd2_map03",
+      "wad_path": "builtin://freedoom2.wad",
+      "map_name": "MAP03",
+      "category": "gauntlet",
+      "difficulty": 4,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": null,
+      "source": "Freedoom Phase 2",
+      "license": "BSD-3-Clause",
+      "validation_status": "passed",
+      "num_sectors": 315,
+      "num_doors": 18,
+      "num_locked_doors": 3,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "fd2_map04",
+      "wad_path": "builtin://freedoom2.wad",
+      "map_name": "MAP04",
+      "category": "progression",
+      "difficulty": 3,
+      "split": "val",
+      "episode_ticks": 3500,
+      "seed": null,
+      "source": "Freedoom Phase 2",
+      "license": "BSD-3-Clause",
+      "validation_status": "passed",
+      "num_sectors": 139,
+      "num_doors": 12,
+      "num_locked_doors": 3,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "fd2_map05",
+      "wad_path": "builtin://freedoom2.wad",
+      "map_name": "MAP05",
+      "category": "gauntlet",
+      "difficulty": 4,
+      "split": "val",
+      "episode_ticks": 4200,
+      "seed": null,
+      "source": "Freedoom Phase 2",
+      "license": "BSD-3-Clause",
+      "validation_status": "passed",
+      "num_sectors": 185,
+      "num_doors": 15,
+      "num_locked_doors": 6,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "fd2_map06",
+      "wad_path": "builtin://freedoom2.wad",
+      "map_name": "MAP06",
+      "category": "gauntlet",
+      "difficulty": 5,
+      "split": "test",
+      "episode_ticks": 4200,
+      "seed": null,
+      "source": "Freedoom Phase 2",
+      "license": "BSD-3-Clause",
+      "validation_status": "passed",
+      "num_sectors": 109,
+      "num_doors": 6,
+      "num_locked_doors": 2,
+      "generation_metadata": {}
+    },
+    {
+      "map_id": "proc_combat_train_00",
+      "wad_path": "maps/combat/train_combat_00_s1000.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 1800,
+      "seed": 1000,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 112,
+        "theme_idx": 0,
+        "grid_shape": [
+          9,
+          13
+        ],
+        "n_enemies": 3,
+        "pillars": 1
+      }
+    },
+    {
+      "map_id": "proc_combat_train_01",
+      "wad_path": "maps/combat/train_combat_01_s1001.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 1800,
+      "seed": 1001,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 128,
+        "theme_idx": 1,
+        "grid_shape": [
+          12,
+          13
+        ],
+        "n_enemies": 4,
+        "pillars": 2
+      }
+    },
+    {
+      "map_id": "proc_combat_train_02",
+      "wad_path": "maps/combat/train_combat_02_s1002.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 1800,
+      "seed": 1002,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 112,
+        "theme_idx": 2,
+        "grid_shape": [
+          11,
+          12
+        ],
+        "n_enemies": 6,
+        "pillars": 3
+      }
+    },
+    {
+      "map_id": "proc_combat_train_03",
+      "wad_path": "maps/combat/train_combat_03_s1003.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 4,
+      "split": "train",
+      "episode_ticks": 1800,
+      "seed": 1003,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 112,
+        "theme_idx": 3,
+        "grid_shape": [
+          10,
+          11
+        ],
+        "n_enemies": 7,
+        "pillars": 3
+      }
+    },
+    {
+      "map_id": "proc_combat_train_04",
+      "wad_path": "maps/combat/train_combat_04_s1004.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 1800,
+      "seed": 1004,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 112,
+        "theme_idx": 0,
+        "grid_shape": [
+          11,
+          11
+        ],
+        "n_enemies": 3,
+        "pillars": 1
+      }
+    },
+    {
+      "map_id": "proc_combat_train_05",
+      "wad_path": "maps/combat/train_combat_05_s1005.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 1800,
+      "seed": 1005,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 112,
+        "theme_idx": 1,
+        "grid_shape": [
+          10,
+          11
+        ],
+        "n_enemies": 5,
+        "pillars": 2
+      }
+    },
+    {
+      "map_id": "proc_combat_val_00",
+      "wad_path": "maps/combat/val_combat_00_s5000.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 1,
+      "split": "val",
+      "episode_ticks": 1800,
+      "seed": 5000,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 128,
+        "theme_idx": 0,
+        "grid_shape": [
+          10,
+          11
+        ],
+        "n_enemies": 3,
+        "pillars": 1
+      }
+    },
+    {
+      "map_id": "proc_combat_val_01",
+      "wad_path": "maps/combat/val_combat_01_s5001.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 1800,
+      "seed": 5001,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          9,
+          11
+        ],
+        "n_enemies": 5,
+        "pillars": 2
+      }
+    },
+    {
+      "map_id": "proc_combat_test_00",
+      "wad_path": "maps/combat/test_combat_00_s9000.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 1,
+      "split": "test",
+      "episode_ticks": 1800,
+      "seed": 9000,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 128,
+        "theme_idx": 0,
+        "grid_shape": [
+          11,
+          11
+        ],
+        "n_enemies": 4,
+        "pillars": 1
+      }
+    },
+    {
+      "map_id": "proc_combat_test_01",
+      "wad_path": "maps/combat/test_combat_01_s9001.wad",
+      "map_name": "MAP01",
+      "category": "combat",
+      "difficulty": 2,
+      "split": "test",
+      "episode_ticks": 1800,
+      "seed": 9001,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 112,
+        "theme_idx": 1,
+        "grid_shape": [
+          9,
+          13
+        ],
+        "n_enemies": 4,
+        "pillars": 2
+      }
+    },
+    {
+      "map_id": "proc_navigation_train_00",
+      "wad_path": "maps/navigation/train_navigation_00_s1100.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 2100,
+      "seed": 1100,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          13,
+          15
+        ],
+        "maze_rows": 13,
+        "maze_cols": 15
+      }
+    },
+    {
+      "map_id": "proc_navigation_train_01",
+      "wad_path": "maps/navigation/train_navigation_01_s1101.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 2100,
+      "seed": 1101,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 80,
+        "theme_idx": 1,
+        "grid_shape": [
+          15,
+          17
+        ],
+        "maze_rows": 15,
+        "maze_cols": 17
+      }
+    },
+    {
+      "map_id": "proc_navigation_train_02",
+      "wad_path": "maps/navigation/train_navigation_02_s1102.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 2100,
+      "seed": 1102,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 2,
+        "grid_shape": [
+          17,
+          19
+        ],
+        "maze_rows": 17,
+        "maze_cols": 19
+      }
+    },
+    {
+      "map_id": "proc_navigation_train_03",
+      "wad_path": "maps/navigation/train_navigation_03_s1103.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 4,
+      "split": "train",
+      "episode_ticks": 2100,
+      "seed": 1103,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 80,
+        "theme_idx": 3,
+        "grid_shape": [
+          17,
+          19
+        ],
+        "maze_rows": 17,
+        "maze_cols": 19
+      }
+    },
+    {
+      "map_id": "proc_navigation_train_04",
+      "wad_path": "maps/navigation/train_navigation_04_s1104.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 2100,
+      "seed": 1104,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 80,
+        "theme_idx": 0,
+        "grid_shape": [
+          13,
+          15
+        ],
+        "maze_rows": 13,
+        "maze_cols": 15
+      }
+    },
+    {
+      "map_id": "proc_navigation_train_05",
+      "wad_path": "maps/navigation/train_navigation_05_s1105.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 2100,
+      "seed": 1105,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          15,
+          17
+        ],
+        "maze_rows": 15,
+        "maze_cols": 17
+      }
+    },
+    {
+      "map_id": "proc_navigation_val_00",
+      "wad_path": "maps/navigation/val_navigation_00_s5100.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 1,
+      "split": "val",
+      "episode_ticks": 2100,
+      "seed": 5100,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          13,
+          15
+        ],
+        "maze_rows": 13,
+        "maze_cols": 15
+      }
+    },
+    {
+      "map_id": "proc_navigation_val_01",
+      "wad_path": "maps/navigation/val_navigation_01_s5101.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 2100,
+      "seed": 5101,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          15,
+          17
+        ],
+        "maze_rows": 15,
+        "maze_cols": 17
+      }
+    },
+    {
+      "map_id": "proc_navigation_test_00",
+      "wad_path": "maps/navigation/test_navigation_00_s9100.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 1,
+      "split": "test",
+      "episode_ticks": 2100,
+      "seed": 9100,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 80,
+        "theme_idx": 0,
+        "grid_shape": [
+          13,
+          15
+        ],
+        "maze_rows": 13,
+        "maze_cols": 15
+      }
+    },
+    {
+      "map_id": "proc_navigation_test_01",
+      "wad_path": "maps/navigation/test_navigation_01_s9101.wad",
+      "map_name": "MAP01",
+      "category": "navigation",
+      "difficulty": 2,
+      "split": "test",
+      "episode_ticks": 2100,
+      "seed": 9101,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 2,
+      "num_doors": 0,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 80,
+        "theme_idx": 1,
+        "grid_shape": [
+          15,
+          17
+        ],
+        "maze_rows": 15,
+        "maze_cols": 17
+      }
+    },
+    {
+      "map_id": "proc_exploration_train_00",
+      "wad_path": "maps/exploration/train_exploration_00_s1200.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": 1200,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 5
+      }
+    },
+    {
+      "map_id": "proc_exploration_train_01",
+      "wad_path": "maps/exploration/train_exploration_01_s1201.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": 1201,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 7,
+      "num_doors": 3,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 5
+      }
+    },
+    {
+      "map_id": "proc_exploration_train_02",
+      "wad_path": "maps/exploration/train_exploration_02_s1202.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": 1202,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 14,
+      "num_doors": 6,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 2,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 7
+      }
+    },
+    {
+      "map_id": "proc_exploration_train_03",
+      "wad_path": "maps/exploration/train_exploration_03_s1203.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 4,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": 1203,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 6,
+      "num_doors": 3,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 3,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 6
+      }
+    },
+    {
+      "map_id": "proc_exploration_train_04",
+      "wad_path": "maps/exploration/train_exploration_04_s1204.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": 1204,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 8,
+      "num_doors": 3,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 5
+      }
+    },
+    {
+      "map_id": "proc_exploration_train_05",
+      "wad_path": "maps/exploration/train_exploration_05_s1205.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 2800,
+      "seed": 1205,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 6
+      }
+    },
+    {
+      "map_id": "proc_exploration_val_00",
+      "wad_path": "maps/exploration/val_exploration_00_s5200.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 1,
+      "split": "val",
+      "episode_ticks": 2800,
+      "seed": 5200,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 6,
+      "num_doors": 2,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 5
+      }
+    },
+    {
+      "map_id": "proc_exploration_val_01",
+      "wad_path": "maps/exploration/val_exploration_01_s5201.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 2800,
+      "seed": 5201,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 7,
+      "num_doors": 3,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 6
+      }
+    },
+    {
+      "map_id": "proc_exploration_test_00",
+      "wad_path": "maps/exploration/test_exploration_00_s9200.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 1,
+      "split": "test",
+      "episode_ticks": 2800,
+      "seed": 9200,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 9,
+      "num_doors": 4,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 5
+      }
+    },
+    {
+      "map_id": "proc_exploration_test_01",
+      "wad_path": "maps/exploration/test_exploration_01_s9201.wad",
+      "map_name": "MAP01",
+      "category": "exploration",
+      "difficulty": 2,
+      "split": "test",
+      "episode_ticks": 2800,
+      "seed": 9201,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 0,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          19,
+          23
+        ],
+        "num_rooms": 6
+      }
+    },
+    {
+      "map_id": "proc_progression_train_00",
+      "wad_path": "maps/progression/train_progression_00_s1300.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": 1300,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "b",
+        "locked_door": "B",
+        "key_north": true
+      }
+    },
+    {
+      "map_id": "proc_progression_train_01",
+      "wad_path": "maps/progression/train_progression_01_s1301.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": 1301,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 104,
+        "theme_idx": 1,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "y",
+        "locked_door": "Y",
+        "key_north": false
+      }
+    },
+    {
+      "map_id": "proc_progression_train_02",
+      "wad_path": "maps/progression/train_progression_02_s1302.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": 1302,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 88,
+        "theme_idx": 2,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "r",
+        "locked_door": "R",
+        "key_north": false
+      }
+    },
+    {
+      "map_id": "proc_progression_train_03",
+      "wad_path": "maps/progression/train_progression_03_s1303.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 4,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": 1303,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 3,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "b",
+        "locked_door": "B",
+        "key_north": true
+      }
+    },
+    {
+      "map_id": "proc_progression_train_04",
+      "wad_path": "maps/progression/train_progression_04_s1304.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 1,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": 1304,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 104,
+        "theme_idx": 0,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "y",
+        "locked_door": "Y",
+        "key_north": true
+      }
+    },
+    {
+      "map_id": "proc_progression_train_05",
+      "wad_path": "maps/progression/train_progression_05_s1305.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 3500,
+      "seed": 1305,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 104,
+        "theme_idx": 1,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "r",
+        "locked_door": "R",
+        "key_north": true
+      }
+    },
+    {
+      "map_id": "proc_progression_val_00",
+      "wad_path": "maps/progression/val_progression_00_s5300.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 1,
+      "split": "val",
+      "episode_ticks": 3500,
+      "seed": 5300,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "y",
+        "locked_door": "Y",
+        "key_north": true
+      }
+    },
+    {
+      "map_id": "proc_progression_val_01",
+      "wad_path": "maps/progression/val_progression_01_s5301.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 3500,
+      "seed": 5301,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 88,
+        "theme_idx": 1,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "r",
+        "locked_door": "R",
+        "key_north": false
+      }
+    },
+    {
+      "map_id": "proc_progression_test_00",
+      "wad_path": "maps/progression/test_progression_00_s9300.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 1,
+      "split": "test",
+      "episode_ticks": 3500,
+      "seed": 9300,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 88,
+        "theme_idx": 0,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "r",
+        "locked_door": "R",
+        "key_north": false
+      }
+    },
+    {
+      "map_id": "proc_progression_test_01",
+      "wad_path": "maps/progression/test_progression_01_s9301.wad",
+      "map_name": "MAP01",
+      "category": "progression",
+      "difficulty": 2,
+      "split": "test",
+      "episode_ticks": 3500,
+      "seed": 9301,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 1,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          17,
+          21
+        ],
+        "key": "b",
+        "locked_door": "B",
+        "key_north": true
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_train_00",
+      "wad_path": "maps/gauntlet/train_gauntlet_00_s1400.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": 1400,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": false
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_train_01",
+      "wad_path": "maps/gauntlet/train_gauntlet_01_s1401.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": 1401,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": true
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_train_02",
+      "wad_path": "maps/gauntlet/train_gauntlet_02_s1402.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 4,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": 1402,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 2,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": false
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_train_03",
+      "wad_path": "maps/gauntlet/train_gauntlet_03_s1403.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 5,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": 1403,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 3,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": true
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_train_04",
+      "wad_path": "maps/gauntlet/train_gauntlet_04_s1404.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 2,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": 1404,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": false
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_train_05",
+      "wad_path": "maps/gauntlet/train_gauntlet_05_s1405.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 3,
+      "split": "train",
+      "episode_ticks": 4200,
+      "seed": 1405,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": true
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_val_00",
+      "wad_path": "maps/gauntlet/val_gauntlet_00_s5400.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 2,
+      "split": "val",
+      "episode_ticks": 4200,
+      "seed": 5400,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": false
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_val_01",
+      "wad_path": "maps/gauntlet/val_gauntlet_01_s5401.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 3,
+      "split": "val",
+      "episode_ticks": 4200,
+      "seed": 5401,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": true
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_test_00",
+      "wad_path": "maps/gauntlet/test_gauntlet_00_s9400.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 2,
+      "split": "test",
+      "episode_ticks": 4200,
+      "seed": 9400,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 0,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": false
+      }
+    },
+    {
+      "map_id": "proc_gauntlet_test_01",
+      "wad_path": "maps/gauntlet/test_gauntlet_01_s9401.wad",
+      "map_name": "MAP01",
+      "category": "gauntlet",
+      "difficulty": 3,
+      "split": "test",
+      "episode_ticks": 4200,
+      "seed": 9401,
+      "source": "DOOM-MIND Procedural UDMF",
+      "license": "MIT",
+      "validation_status": "passed",
+      "num_sectors": 10,
+      "num_doors": 4,
+      "num_locked_doors": 2,
+      "generation_metadata": {
+        "cell_size": 96,
+        "theme_idx": 1,
+        "grid_shape": [
+          21,
+          25
+        ],
+        "keys": [
+          "RedCard",
+          "BlueCard"
+        ],
+        "flipped": true
+      }
+    }
+  ]
+}

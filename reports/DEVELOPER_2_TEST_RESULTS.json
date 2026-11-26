@@ -1,0 +1,265 @@
+{
+  "project": "DOOM-MIND (Yugaantar2.0)",
+  "git_commit": "4c1acfd",
+  "platform": "macOS-26.6.2-arm64-64bit",
+  "python_version": "3.13.18",
+  "dependency_versions": {
+    "uv": "0.13.10",
+    "vizdoom": "1.3.3",
+    "gymnasium": "1.4.0",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "doom_env_contract": "1.0.0-draft"
+  },
+  "repository_size_bytes": {
+    "tracked_git_files": 231050,
+    "maps_dir": 1574557,
+    "submission_dir": 549250,
+    "baseline_weights_pt": 537901
+  },
+  "summary": {
+    "total_checks_executed": 82,
+    "passed": 76,
+    "failed_platform_specific": 1,
+    "blocked": 4,
+    "skipped": 0,
+    "defects_found": 4,
+    "defects_fixed": 4
+  },
+  "tests": [
+    {
+      "test_id": "QA-A1",
+      "module": "all",
+      "description": "Python bytecode compilation of environments, training, evaluation, submission",
+      "command": "uv run python -m compileall -q environments training evaluation submission",
+      "status": "PASS",
+      "duration_seconds": 0.4,
+      "evidence": "Exit code 0 (COMPILE_OK)"
+    },
+    {
+      "test_id": "QA-A2",
+      "module": "submission",
+      "description": "Security & compliance audit for privileged_state, engine access, network APIs, hardcoded rules",
+      "command": "Python compliance scan across submission/*.py and repo packages",
+      "status": "PASS",
+      "duration_seconds": 0.2,
+      "evidence": "SUBMISSION_AUDIT_HITS={}; privileged_state restricted to env/training/evaluation"
+    },
+    {
+      "test_id": "QA-A3",
+      "module": "environments/map_registry.py",
+      "description": "Manifest parity, duplicate detection, and SHA-256 hash disjointness across splits",
+      "command": "MapRegistry.verify_integrity() + cross-split SHA-256 check",
+      "status": "PASS",
+      "duration_seconds": 0.3,
+      "evidence": "66 entries, 0 duplicate IDs, 0 cross-split WAD hash overlaps, manifests identical"
+    },
+    {
+      "test_id": "QA-B-DEV2",
+      "module": "tests/test_*.py (Dev2)",
+      "description": "All 29 Developer 2 unit, integration, progression, reward, curriculum, checkpoint, and agent tests",
+      "command": "uv run python -m pytest tests/test_environment.py tests/test_observations.py tests/test_agent.py tests/test_reset.py tests/test_curriculum_and_eval.py tests/test_qa_audit.py -v",
+      "status": "PASS",
+      "duration_seconds": 7.7,
+      "evidence": "29 passed in 7.70s"
+    },
+    {
+      "test_id": "QA-E1",
+      "module": "training/train.py",
+      "description": "Controlled 512->640 step baseline training, checkpoint save, resume, and weight update verification",
+      "command": "run_training(total_steps=512) -> run_training(total_steps=640, resume=True)",
+      "status": "PASS",
+      "duration_seconds": 4.07,
+      "evidence": "512->640 steps, 5 updates, finite losses, weight_delta_l1=20.2021, exported baseline_model.pt"
+    },
+    {
+      "test_id": "QA-F1",
+      "module": "evaluation/evaluate.py",
+      "description": "Held-out evaluation across 10 validation maps",
+      "command": "evaluate_checkpoint(splits=('val',), seeds=(0,), device='cpu', max_maps=10)",
+      "status": "PASS",
+      "duration_seconds": 12.0,
+      "evidence": "10 val episodes completed; kills=0.70+-1.49, unique_cells=4.2+-3.1, mean_latency=0.301ms, p95=0.358ms"
+    },
+    {
+      "test_id": "QA-G1",
+      "module": "validate.py",
+      "description": "Official validator across two_rooms, val_progression_00_s5300, test_gauntlet_00_s9400",
+      "command": "uv run python validate.py --map maps/two_rooms.wad --map maps/progression/val_progression_00_s5300.wad --map maps/gauntlet/test_gauntlet_00_s9400.wad",
+      "status": "PASS",
+      "duration_seconds": 3.5,
+      "evidence": "PASSED with 4 macOS/uncommitted warnings; init=0.5s, first=1-2ms, p50=0.5ms, p99=0.6ms"
+    },
+    {
+      "test_id": "QA-M1",
+      "module": "tests/test_env.py, tests/test_remote.py",
+      "description": "Official template environment & remote protocol tests (excluding macOS socketpair deep_json)",
+      "command": "uv run python -m pytest tests/test_env.py tests/test_remote.py --basetemp=/tmp/doom_pt_qa -k 'not deep_json' -q",
+      "status": "PASS",
+      "duration_seconds": 9.51,
+      "evidence": "40 passed, 1 deselected in 9.51s"
+    },
+    {
+      "test_id": "QA-M2",
+      "module": "tests/test_remote.py",
+      "description": "Hostile deep_json test on macOS socketpair()",
+      "command": "pytest tests/test_remote.py -k deep_json",
+      "status": "BLOCKED",
+      "duration_seconds": 0.0,
+      "evidence": "macOS AF_UNIX socketpair SO_SNDBUF (8KB) blocks synchronous 100KB sendall",
+      "error_message": "macOS socketpair buffer size limitation"
+    },
+    {
+      "test_id": "QA-M3",
+      "module": "tests/test_validate.py",
+      "description": "Official validator unit tests on macOS",
+      "command": "uv run python -m pytest tests/test_validate.py --basetemp=/tmp/doom_pt_qa_val -q",
+      "status": "FAIL",
+      "duration_seconds": 10.34,
+      "evidence": "7 passed, 1 failed (test_cpu_and_ram_limits_are_emulated)",
+      "error_message": "AttributeError: module 'os' has no attribute 'sched_getaffinity' on macOS"
+    },
+    {
+      "test_id": "QA-L1",
+      "module": "validate.py --docker",
+      "description": "Official sandboxed Linux Docker validation",
+      "command": "docker info",
+      "status": "BLOCKED",
+      "duration_seconds": 0.0,
+      "evidence": "DOCKER_BLOCKED: Docker daemon not running on host",
+      "error_message": "Docker daemon unavailable"
+    },
+    {
+      "test_id": "QA-L2",
+      "module": "submission/agent.py",
+      "description": "CUDA GPU inference & 2GB VRAM budget check",
+      "command": "torch.cuda.is_available()",
+      "status": "BLOCKED",
+      "duration_seconds": 0.0,
+      "evidence": "cuda=False on Apple Silicon macOS host",
+      "error_message": "No NVIDIA CUDA GPU on local macOS host"
+    }
+  ],
+  "map_validation": {
+    "total_maps": 66,
+    "validated_passed": 66,
+    "failed": 0,
+    "by_category": {
+      "combat": 16,
+      "navigation": 12,
+      "exploration": 13,
+      "progression": 12,
+      "gauntlet": 13
+    },
+    "by_split": {
+      "smoke": 1,
+      "train": 39,
+      "val": 15,
+      "test": 11
+    },
+    "seed_overlap_count": 0,
+    "wad_hash_overlap_count": 0
+  },
+  "environment_benchmarks": [
+    {"mode": "sync", "n_envs": 1, "init_s": 0.278, "reset_s": 0.003, "elapsed_s": 0.0292, "steps_per_sec": 3424.7},
+    {"mode": "sync", "n_envs": 2, "init_s": 0.3468, "reset_s": 0.0053, "elapsed_s": 0.0569, "steps_per_sec": 3514.6},
+    {"mode": "sync", "n_envs": 4, "init_s": 0.6833, "reset_s": 0.0172, "elapsed_s": 0.1674, "steps_per_sec": 2389.0},
+    {"mode": "subproc", "n_envs": 1, "init_s": 0.2188, "reset_s": 0.092, "elapsed_s": 0.0453, "steps_per_sec": 2207.2},
+    {"mode": "subproc", "n_envs": 2, "init_s": 0.2008, "reset_s": 0.114, "elapsed_s": 0.0707, "steps_per_sec": 2830.8},
+    {"mode": "subproc", "n_envs": 4, "init_s": 0.2339, "reset_s": 0.2352, "elapsed_s": 0.1156, "steps_per_sec": 3460.5}
+  ],
+  "training_smoke_test": {
+    "policy": "BaselineRecurrentPolicy (Dev-2 temporary smoke model, 78218 params)",
+    "initial_steps": 512,
+    "resumed_steps": 640,
+    "updates": 5,
+    "run1_seconds": 3.07,
+    "run2_resume_seconds": 1.0,
+    "weight_delta_l1_after_resume": 20.2021,
+    "losses_finite": true,
+    "exported_weights": "submission/weights/baseline_model.pt"
+  },
+  "evaluation_results": {
+    "split": "val",
+    "episodes": 10,
+    "kills_mean": 0.7,
+    "kills_std": 1.4866,
+    "damage_taken_mean": 43.2,
+    "death_rate": 0.4,
+    "unique_cells_mean": 4.2,
+    "unique_cells_std": 3.0594,
+    "keys_collected_mean": 0.0,
+    "doors_opened_mean": 0.0,
+    "locked_doors_opened_mean": 0.0,
+    "exit_reached_mean": 0.0,
+    "mean_latency_ms": 0.3015,
+    "p95_latency_ms": 0.3577,
+    "max_latency_ms": 3.2187
+  },
+  "official_validator": {
+    "passed": true,
+    "init_seconds": 0.5,
+    "device": "cpu",
+    "maps": [
+      {"map": "two_rooms.wad:MAP01", "steps": 525, "outcome": "tick cap", "first_ms": 2.0, "p50_ms": 0.5, "p99_ms": 0.6, "agent_time_s": 0.2},
+      {"map": "val_progression_00_s5300.wad:MAP01", "steps": 525, "outcome": "tick cap", "first_ms": 1.0, "p50_ms": 0.5, "p99_ms": 0.6, "agent_time_s": 0.3},
+      {"map": "test_gauntlet_00_s9400.wad:MAP01", "steps": 525, "outcome": "tick cap", "first_ms": 1.0, "p50_ms": 0.5, "p99_ms": 0.6, "agent_time_s": 0.2}
+    ],
+    "warnings": 4
+  },
+  "compliance": {
+    "official_doom_agent_interface": true,
+    "valid_int8_multibinary_9_action": true,
+    "no_privileged_state_in_submission": true,
+    "no_network_in_submission": true,
+    "no_hardcoded_gameplay_or_pathfinding": true,
+    "repo_under_1gb": true,
+    "dockerfile_present_currently": true,
+    "git_lfs_committed": false
+  },
+  "defects": [
+    {
+      "id": "DEF-001",
+      "severity": "critical",
+      "description": "Inverted right-hand linedef winding in procedural UDMF compiler caused BSP trap preventing player movement",
+      "files": ["environments/procedural_maps.py"],
+      "fix": "Fixed Doom right-hand edge orientation in emit_edge and boundary emitters; regenerated all 50 procedural WADs",
+      "regression_test": "test_procedural_progression_real_vizdoom_key_door_exit + val_progression_00_s5300 walkthrough",
+      "status": "FIXED"
+    },
+    {
+      "id": "DEF-002",
+      "severity": "medium",
+      "description": "No sync check between maps/map_manifest.json and environments/map_manifest.json or manifest integrity check",
+      "files": ["environments/map_registry.py"],
+      "fix": "Added check_sync in MapRegistry.load() and MapRegistry.verify_integrity()",
+      "regression_test": "test_map_registry_integrity_and_sync",
+      "status": "FIXED"
+    },
+    {
+      "id": "DEF-003",
+      "severity": "low",
+      "description": "Missing boundary validation on StageSpec/CurriculumConfig and NaN reward guard in record_episode",
+      "files": ["training/curriculum.py"],
+      "fix": "Added __post_init__ checks and NaN/negative sanitization",
+      "regression_test": "test_curriculum_boundary_validation_and_replay_mix",
+      "status": "FIXED"
+    },
+    {
+      "id": "DEF-004",
+      "severity": "low",
+      "description": "Corrupted weights or checkpoint files raised raw pickle/EOF exceptions",
+      "files": ["submission/model.py", "training/checkpoints.py"],
+      "fix": "Added explicit bundle structure checks raising clear RuntimeError messages",
+      "regression_test": "test_corrupted_and_missing_weights_and_checkpoints",
+      "status": "FIXED"
+    }
+  ],
+  "blockers": [
+    "Developer 1 neural architecture (models/) and PPO/curiosity (algorithms/) not yet merged",
+    "Full Google Colab Tesla T4 training run not yet executed",
+    "Docker validation (validate.py --docker) and CUDA VRAM test blocked on local macOS host",
+    "git-lfs CLI missing locally and template Dockerfile still present pending final submission cleanup"
+  ],
+  "final_status": "READY FOR DEVELOPER 1 INTEGRATION"
+}
