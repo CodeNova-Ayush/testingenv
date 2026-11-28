@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import gymnasium as gym
+import numpy as np
 import vizdoom as vd
 from doom_env import make_env as _official_make_env
 
@@ -69,12 +70,14 @@ class ShapedDoomWrapper(gym.Wrapper):
         super().__init__(env)
         self.reward_shaper = reward_shaper
         self._prev_priv: dict[str, Any] | None = None
+        self._prev_action: np.ndarray | None = None
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         obs, info = self.env.reset(seed=seed, options=options)
         priv = self.env.unwrapped.privileged_state()
         self.reward_shaper.reset(priv, obs)
         self._prev_priv = priv
+        self._prev_action = None
         info = dict(info)
         info["privileged_state"] = priv
         return obs, info
@@ -83,6 +86,9 @@ class ShapedDoomWrapper(gym.Wrapper):
         obs, ext_reward, terminated, truncated, info = self.env.step(action)
         curr_priv = self.env.unwrapped.privileged_state()
         assert self._prev_priv is not None, "call reset() before step()"
+        step_info = dict(info)
+        step_info["action"] = action
+        step_info["prev_action"] = self._prev_action
         breakdown = self.reward_shaper.compute(
             self._prev_priv,
             curr_priv,
@@ -90,9 +96,10 @@ class ShapedDoomWrapper(gym.Wrapper):
             float(ext_reward),
             bool(terminated),
             bool(truncated),
-            info,
+            step_info,
         )
         self._prev_priv = curr_priv
+        self._prev_action = np.asarray(action, dtype=np.int8).copy()
         info = dict(info)
         info["external_reward"] = float(ext_reward)
         info["reward_breakdown"] = breakdown

@@ -94,3 +94,41 @@ def test_evaluation_pipeline_on_val_split():
     report = evaluate_checkpoint(splits=("val",), seeds=(0,), max_maps=2, device="cpu")
     assert report["overall"]["episodes"]["count"] == 2.0
     assert report["overall"]["mean_latency_ms"]["mean"] < 40.0
+
+
+def test_full_gameplay_runner_records_all_fields(tmp_path: Path):
+    from evaluation.full_gameplay_test import run_full_gameplay_evaluation
+
+    per_map = tmp_path / "per_map.csv"
+    tier_csv = tmp_path / "tier.csv"
+    res = run_full_gameplay_evaluation(
+        splits=("smoke",),
+        seeds=(0,),
+        device="cpu",
+        per_map_csv=per_map,
+        tier_csv=tier_csv,
+    )
+    assert res["total_episodes"] == 1
+    assert per_map.is_file() and tier_csv.is_file()
+    rec = res["records"][0]
+    assert rec["crashes"] == 0 and rec["invalid_actions"] == 0 and rec["latency_violations"] == 0
+
+
+def test_curriculum_procedural_domain_randomization(tmp_path: Path):
+    from environments.env_factory import make_doom_env
+
+    reg = MapRegistry.load()
+    sched = CurriculumScheduler(
+        reg,
+        CurriculumConfig(
+            seed=123,
+            procedural_domain_rand_prob=1.0,
+            procedural_wad_dir=str(tmp_path / "proc_wads"),
+        ),
+    )
+    specs = [sched.sample_slot_spec(0) for _ in range(5)]
+    assert len({s.wad for s in specs}) == 4  # 4-slot ring buffer alternates paths cleanly
+    env = make_doom_env(specs[0].wad, specs[0].map_name, episode_ticks=specs[0].episode_ticks, render_buffers=False)
+    obs, _ = env.reset(seed=specs[0].seed)
+    assert obs["rays"]["distance"].shape == (64,)
+    env.close()

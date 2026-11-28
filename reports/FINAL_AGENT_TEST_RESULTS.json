@@ -1,0 +1,199 @@
+{
+  "project": "DOOM-MIND (Yugaantar2.0)",
+  "evaluated_at": "2026-11-26T22:02:00+05:30",
+  "environment": {
+    "os": "macOS 26.6.2 (arm64)",
+    "python": "3.13.18",
+    "torch": "2.15.0",
+    "cuda_available": false,
+    "vizdoom": "1.3.3"
+  },
+  "readiness_verdict": "FUNCTIONAL WITH DEMONSTRATED MULTI-TIER GAMEPLAY; GPU TRAINING & DOCKER VALIDATION PENDING",
+  "gates": {
+    "gate_a_architecture_and_infrastructure": "PASS",
+    "gate_b_bounded_cpu_gameplay_and_runtime": "PASS_PARTIAL_TIERS_1_TO_4",
+    "gate_c_competition_gameplay_and_submission": "PENDING_GPU_AND_DOCKER"
+  },
+  "checks": [
+    {
+      "name": "pytest_unit_and_integration_suite",
+      "status": "PASS",
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "name": "transitive_offline_and_compliance_ast_audit",
+      "status": "PASS",
+      "notes": "Zero forbidden imports or privileged_state calls in submission/ or models/; purely ego-centric structured actor-critic inference."
+    },
+    {
+      "name": "multi_phase_optimized_ppo_training_and_val_selection",
+      "status": "PASS",
+      "architecture": "doom_mind_recurrent_v1",
+      "action_mode": "structured",
+      "param_count": 416224,
+      "cumulative_steps": 368640,
+      "updates": 360,
+      "final_curriculum_stage": 3,
+      "winner_checkpoint": "ckpt_step_000352256.pt",
+      "winner_val_selection_score": 55.93333333333333
+    },
+    {
+      "name": "validate_py_three_maps",
+      "status": "PASS_WITH_WARNINGS",
+      "warnings": 4,
+      "tracked_repo_bytes_mb": 2.5,
+      "init_s": 0.5,
+      "p50_latency_ms": 1.0,
+      "p99_latency_ms": 1.2,
+      "max_latency_ms": 2.0,
+      "maps": [
+        "maps/two_rooms.wad",
+        "maps/progression/val_progression_00_s5300.wad",
+        "maps/gauntlet/test_gauntlet_00_s9400.wad"
+      ]
+    },
+    {
+      "name": "full_gameplay_evaluation_val_and_test",
+      "status": "PASS_WITH_PARTIAL_TIER_3_4_UNLOCKS",
+      "init_ms": 44.29187500136322,
+      "total_episodes": 26,
+      "total_exits": 9,
+      "total_doors_opened": 13,
+      "total_keys_collected": 1,
+      "crashes": 0,
+      "invalid_actions": 0,
+      "latency_violations": 0,
+      "by_split": {
+        "val": {
+          "episodes": 15,
+          "exits": 6,
+          "exit_rate": 0.4,
+          "survival_rate": 0.6,
+          "kills_mean": 0.5333333333333333,
+          "damage_mean": 45.0,
+          "unique_cells_mean": 34.53333333333333,
+          "stuck_rate_mean": 0.1954828062059652,
+          "keys_collected_total": 0,
+          "doors_opened_total": 6,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.0975358576521819,
+          "p95_latency_ms": 1.188644506582932,
+          "max_latency_ms": 2.7942919987253845
+        },
+        "test": {
+          "episodes": 11,
+          "exits": 3,
+          "exit_rate": 0.2727272727272727,
+          "survival_rate": 0.6363636363636364,
+          "kills_mean": 0.6363636363636364,
+          "damage_mean": 45.54545454545455,
+          "unique_cells_mean": 33.18181818181818,
+          "stuck_rate_mean": 0.2695218288393845,
+          "keys_collected_total": 1,
+          "doors_opened_total": 7,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.0539899615267307,
+          "p95_latency_ms": 1.1339361772942622,
+          "max_latency_ms": 2.3175839996838477
+        }
+      },
+      "by_tier": {
+        "Tier 1: Combat & Survival": {
+          "episodes": 6,
+          "exits": 5,
+          "exit_rate": 0.8333333333333334,
+          "survival_rate": 0.8333333333333334,
+          "kills_mean": 0.5,
+          "damage_mean": 27.0,
+          "unique_cells_mean": 20.0,
+          "stuck_rate_mean": 0.05337830957026004,
+          "keys_collected_total": 0,
+          "doors_opened_total": 0,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.14983304586609,
+          "p95_latency_ms": 1.2992305165122768
+        },
+        "Tier 2: Multi-Room Exploration": {
+          "episodes": 5,
+          "exits": 2,
+          "exit_rate": 0.4,
+          "survival_rate": 0.6,
+          "kills_mean": 0.0,
+          "damage_mean": 43.8,
+          "unique_cells_mean": 26.2,
+          "stuck_rate_mean": 0.27804318761094066,
+          "keys_collected_total": 0,
+          "doors_opened_total": 1,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.0830978237822968,
+          "p95_latency_ms": 1.1620410593241104
+        },
+        "Tier 2: Navigation": {
+          "episodes": 4,
+          "exits": 2,
+          "exit_rate": 0.5,
+          "survival_rate": 1.0,
+          "kills_mean": 0.0,
+          "damage_mean": 0.0,
+          "unique_cells_mean": 60.25,
+          "stuck_rate_mean": 0.031047753286223972,
+          "keys_collected_total": 0,
+          "doors_opened_total": 0,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.0456425682228951,
+          "p95_latency_ms": 1.1186926001755637
+        },
+        "Tier 3: Keycard & Locked-Door Progression": {
+          "episodes": 5,
+          "exits": 0,
+          "exit_rate": 0.0,
+          "survival_rate": 0.0,
+          "kills_mean": 1.0,
+          "damage_mean": 108.0,
+          "unique_cells_mean": 30.6,
+          "stuck_rate_mean": 0.33860208149012005,
+          "keys_collected_total": 1,
+          "doors_opened_total": 5,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.0561405615391037,
+          "p95_latency_ms": 1.13468204090168
+        },
+        "Tier 4: Full Gauntlet": {
+          "episodes": 6,
+          "exits": 0,
+          "exit_rate": 0.0,
+          "survival_rate": 0.6666666666666666,
+          "kills_mean": 1.1666666666666667,
+          "damage_mean": 42.5,
+          "unique_cells_mean": 39.666666666666664,
+          "stuck_rate_mean": 0.3948824990418247,
+          "keys_collected_total": 0,
+          "doors_opened_total": 7,
+          "locked_doors_unlocked_total": 0,
+          "mean_latency_ms": 1.0465278278136072,
+          "p95_latency_ms": 1.0915327580126661
+        }
+      }
+    },
+    {
+      "name": "docker_validation_and_cuda_vram_benchmark",
+      "status": "BLOCKED",
+      "reason": "macOS ARM64 host has no NVIDIA CUDA GPU and Docker daemon is not running."
+    },
+    {
+      "name": "full_multi_million_step_colab_t4_training",
+      "status": "NOT_RUN",
+      "reason": "Trained 368,640 steps locally on CPU; Colab T4 GPU scaling remains pending."
+    }
+  ],
+  "deliverables": [
+    "reports/PROBLEM_STATEMENT_COMPLIANCE.md",
+    "reports/PER_MAP_EVALUATION.csv",
+    "reports/TIER_EVALUATION_SUMMARY.csv",
+    "reports/FINAL_FAILURE_ANALYSIS.md",
+    "reports/FINAL_AGENT_READINESS_REPORT.md",
+    "reports/FINAL_AGENT_TEST_RESULTS.json"
+  ]
+}

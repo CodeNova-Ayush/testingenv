@@ -47,6 +47,14 @@ class RewardConfig:
     stagnation_min_dist: float = 12.0
     stagnation_penalty: float = 0.02
     time_penalty: float = 0.002
+    move_progress_bonus: float = 0.0
+    wall_bump_penalty: float = 0.0
+    enemy_aim_bonus: float = 0.0
+    revisit_cell_penalty: float = 0.0
+    wasted_ammo_penalty: float = 0.0
+    door_reverse_penalty: float = 0.0
+    use_spam_penalty: float = 0.0
+    locked_door_nokey_penalty: float = 0.0
 
     # Terminal outcomes
     exit_bonus: float = 10.0
@@ -63,6 +71,7 @@ class DoomRewardShaper:
         self._opened_doors: set[int] = set()
         self._pos_history: deque[tuple[float, float]] = deque(maxlen=self.cfg.stagnation_window)
         self._prev_vitals: np.ndarray | None = None
+        self._prev_xy: tuple[float, float] | None = None
 
     def reset(self, privileged_state: dict[str, Any], obs: dict[str, Any]) -> None:
         self._visited_cells.clear()
@@ -70,7 +79,9 @@ class DoomRewardShaper:
         self._pos_history.clear()
         cell = self._to_cell(privileged_state["x"], privileged_state["y"])
         self._visited_cells.add(cell)
-        self._pos_history.append((float(privileged_state["x"]), float(privileged_state["y"])))
+        x0, y0 = float(privileged_state["x"]), float(privileged_state["y"])
+        self._pos_history.append((x0, y0))
+        self._prev_xy = (x0, y0)
         self._prev_vitals = np.asarray(obs["vitals"], dtype=np.float32).copy()
 
     def _to_cell(self, x: float, y: float) -> tuple[int, int]:
@@ -119,12 +130,20 @@ class DoomRewardShaper:
         # 4. Door progression (detect newly raised door sectors via privileged sector heights)
         r_door = 0.0
         ceil = curr_privileged.get("sector_ceiling")
+        prev_ceil = prev_privileged.get("sector_ceiling")
         floor = curr_privileged.get("sector_floor")
         locks = curr_privileged.get("door_lock")
         if ceil is not None and floor is not None and locks is not None:
             door_indices = np.flatnonzero(locks >= 0)
             for sid in door_indices:
                 sid_int = int(sid)
+                if (
+                    cfg.door_reverse_penalty > 0.0
+                    and prev_ceil is not None
+                    and float(ceil[sid_int]) < float(prev_ceil[sid_int]) - 2.0
+                    and float(prev_ceil[sid_int]) - float(floor[sid_int]) < 72.0
+                ):
+                    r_door -= cfg.door_reverse_penalty
                 if sid_int in self._opened_doors:
                     continue
                 if float(ceil[sid_int]) - float(floor[sid_int]) >= 32.0:
@@ -138,20 +157,90 @@ class DoomRewardShaper:
         x, y = float(curr_privileged["x"]), float(curr_privileged["y"])
         cell = self._to_cell(x, y)
         r_explore = 0.0
+        is_new_cell = False
         if cell not in self._visited_cells and len(self._visited_cells) < cfg.max_exploration_cells:
             self._visited_cells.add(cell)
             r_explore = cfg.exploration_bonus
+            is_new_cell = True
+
+        # 5b. Dense ego-centric movement, wall-avoidance, and enemy-aim shaping (optional, 0 by default)
+        r_dense = 0.0
+        step_disp = (
+            float(np.hypot(x - self._prev_xy[0], y - self._prev_xy[1]))
+            if self._prev_xy is not None
+            else 0.0
+        )
+        self._prev_xy = (x, y)
+
+        if cfg.move_progress_bonus > 0.0 and step_disp >= 3.0:
+            r_dense += cfg.move_progress_bonus * min(1.0, step_disp / 16.0)
+
+        mask = obs["visible_entities"]["mask"].astype(bool)
+        etypes = obs["visible_entities"]["entity_type"][mask]
+        enemy_ids = {S.ENTITY_TYPES.index(n) for n in ("enemy_melee", "enemy_hitscan", "enemy_projectile")}
+        fighting = any(int(t) in enemy_ids for t in etypes)
+
+        if cfg.revisit_cell_penalty > 0.0 and not is_new_cell and not fighting and not (terminated or truncated):
+            r_dense -= cfg.revisit_cell_penalty
+
+        if cfg.wasted_ammo_penalty > 0.0 and not fighting and dkills == 0:
+            ammo_dropped = max(0.0, float(prev_vitals[4:8].sum()) - float(curr_vitals[4:8].sum()))
+            if ammo_dropped > 0.0:
+                r_dense -= cfg.wasted_ammo_penalty * min(ammo_dropped, 4.0)
+
+        if cfg.use_spam_penalty > 0.0 and not (terminated or truncated):
+            act = info.get("action")
+            use_idx = S.BUTTONS.index("USE")
+            if act is not None and len(act) > use_idx and int(act[use_idx]) != 0:
+                prev_act = info.get("prev_action")
+                held_use = prev_act is not None and len(prev_act) > use_idx and int(prev_act[use_idx]) != 0
+                door_ahead = False
+                rays = obs.get("rays")
+                if rays is not None:
+                    rdist = np.asarray(rays["distance"], dtype=np.float32)
+                    rhit = np.asarray(rays["hit_type"], dtype=np.int64)
+                    front_idx = (0, 1, 2, 3, 61, 62, 63)
+                    door_ahead = any(int(rhit[j]) in (2, 3) and float(rdist[j]) < 0.16 for j in front_idx)
+                # Penalize blind mid-room USE or holding USE=1 continuously (ViZDoom triggers USE only on 0->1)
+                if held_use or not door_ahead:
+                    r_dense -= cfg.use_spam_penalty
+
+        if cfg.locked_door_nokey_penalty > 0.0 and not (terminated or truncated) and float(curr_vitals[8:14].sum()) < 0.5:
+            rays = obs.get("rays")
+            if rays is not None:
+                rdist = np.asarray(rays["distance"], dtype=np.float32)
+                rhit = np.asarray(rays["hit_type"], dtype=np.int64)
+                locked_close = any(int(rhit[j]) == 3 and float(rdist[j]) < 0.14 for j in (0, 1, 2, 62, 63))
+                if locked_close:
+                    act = info.get("action")
+                    use_idx = S.BUTTONS.index("USE")
+                    pressing_use = act is not None and len(act) > use_idx and int(act[use_idx]) != 0
+                    if pressing_use or step_disp < 3.0:
+                        r_dense -= cfg.locked_door_nokey_penalty
+
+        if cfg.wall_bump_penalty > 0.0 and not (terminated or truncated) and step_disp < 1.5 and not fighting:
+            rays = obs.get("rays")
+            if rays is not None:
+                rdist = np.asarray(rays["distance"], dtype=np.float32)
+                front_min = float(min(rdist[0], rdist[1], rdist[-1]))
+                if front_min < 0.07:
+                    r_dense -= cfg.wall_bump_penalty
+
+        if cfg.enemy_aim_bonus > 0.0 and fighting:
+            feats = obs["visible_entities"].get("features")
+            if feats is not None:
+                e_feats = np.asarray(feats, dtype=np.float32)[mask]
+                enemy_cos = [float(f[2]) for f, t in zip(e_feats, etypes) if int(t) in enemy_ids]
+                if enemy_cos:
+                    best_cos = max(enemy_cos)
+                    if best_cos > 0.75:
+                        r_dense += cfg.enemy_aim_bonus * ((best_cos - 0.75) / 0.25)
 
         self._pos_history.append((x, y))
         r_stag = 0.0
         if len(self._pos_history) == cfg.stagnation_window and not (terminated or truncated):
             ox, oy = self._pos_history[0]
             disp = float(np.hypot(x - ox, y - oy))
-            # Avoid penalizing standing/strafing during active enemy combat in FOV
-            mask = obs["visible_entities"]["mask"].astype(bool)
-            etypes = obs["visible_entities"]["entity_type"][mask]
-            enemy_ids = {S.ENTITY_TYPES.index(n) for n in ("enemy_melee", "enemy_hitscan", "enemy_projectile")}
-            fighting = any(int(t) in enemy_ids for t in etypes)
             if disp < cfg.stagnation_min_dist and not fighting:
                 r_stag = -cfg.stagnation_penalty
 
@@ -180,6 +269,7 @@ class DoomRewardShaper:
             + r_exit
             + r_death
             + r_stag
+            + r_dense
             + r_time
         )
         return RewardBreakdown(

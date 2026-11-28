@@ -1,0 +1,27 @@
+{
+  "winner_by_val": "PPO_Prior_352k",
+  "winner_val_score": 75.013,
+  "winner_source_path": "checkpoints/ppo/previous/model_352256.pt",
+  "scored_candidates_on_val": [
+    [
+      75.013,
+      "PPO_Prior_352k"
+    ],
+    [
+      70.413,
+      "PPO_DR_Polished_434k"
+    ],
+    [
+      23.36,
+      "SAC_GRU_16k"
+    ],
+    [
+      19.24,
+      "PPO_GRU_16k"
+    ],
+    [
+      18.467,
+      "PPO_GRU_RND_16k"
+    ]
+  ]
+}

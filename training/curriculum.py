@@ -9,11 +9,13 @@ from __future__ import annotations
 
 from collections import deque
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from environments.map_registry import MapEntry, MapRegistry
+from environments.procedural_maps import GENERATORS, generate_map_spec, write_grid_wad
 from environments.vector_env import EnvSlotSpec
 
 
@@ -134,6 +136,9 @@ class CurriculumConfig:
     randomize_episode_seeds: bool = True
     splits: tuple[str, ...] = ("train",)
     stages: tuple[StageSpec, ...] = field(default_factory=lambda: DEFAULT_STAGES)
+    procedural_domain_rand_prob: float = 0.0
+    procedural_wad_dir: str = "/tmp/doom_mind_domain_rand"
+    procedural_seed_min: int = 100000
 
     def __post_init__(self) -> None:
         if self.window_size < 1:
@@ -142,6 +147,10 @@ class CurriculumConfig:
             raise ValueError("stages cannot be empty")
         if not (1 <= self.initial_stage <= len(self.stages)):
             raise ValueError(f"initial_stage must be in [1, {len(self.stages)}], got {self.initial_stage}")
+        if not (0.0 <= self.procedural_domain_rand_prob <= 1.0):
+            raise ValueError(
+                f"procedural_domain_rand_prob must be in [0, 1], got {self.procedural_domain_rand_prob}"
+            )
 
 
 class CurriculumScheduler:
@@ -162,6 +171,7 @@ class CurriculumScheduler:
         self._kills: deque[float] = deque(maxlen=w)
         self._keys: deque[float] = deque(maxlen=w)
         self._rewards: deque[float] = deque(maxlen=w)
+        self._proc_slot_seq: dict[int, int] = {}
 
     @property
     def current_stage(self) -> StageSpec:
@@ -171,6 +181,54 @@ class CurriculumScheduler:
         stage = self.current_stage
         use_replay = bool(stage.replay_categories) and (self.rng.random() < stage.replay_prob)
         cats = stage.replay_categories if use_replay else stage.primary_categories
+        ep_seed = int(self.rng.integers(0, 2**31 - 1)) if self.cfg.randomize_episode_seeds else slot_idx
+
+        proc_cats = [c for c in cats if c in GENERATORS]
+        if (
+            self.cfg.procedural_domain_rand_prob > 0.0
+            and proc_cats
+            and self.rng.random() < self.cfg.procedural_domain_rand_prob
+        ):
+            cat = str(proc_cats[int(self.rng.integers(0, len(proc_cats)))])
+            diff = int(self.rng.integers(stage.min_difficulty, stage.max_difficulty + 1))
+            proc_seed = int(self.rng.integers(self.cfg.procedural_seed_min, 10_000_000))
+            spec = generate_map_spec(cat, seed=proc_seed, difficulty=diff, split="train")
+            grid = spec.grid
+            angle = spec.player_angle
+            # Domain-randomize spawn orientation & spatial symmetry without altering underlying map seed pool
+            if bool(self.rng.integers(0, 2)):
+                grid = [row[::-1] for row in grid]
+                if angle in (0, 180):
+                    angle = (180 - angle) % 360
+            rot_k = int(self.rng.integers(0, 4))
+            if rot_k > 0:
+                arr = np.array([list(r) for r in grid])
+                arr = np.rot90(arr, k=rot_k)
+                grid = ["".join(row) for row in arr.tolist()]
+                angle = (angle + 90 * rot_k) % 360
+            seq = self._proc_slot_seq.get(slot_idx, 0)
+            self._proc_slot_seq[slot_idx] = seq + 1
+            wad_path = Path(self.cfg.procedural_wad_dir) / f"slot_{slot_idx}_{seq % 4}.wad"
+            write_grid_wad(
+                wad_path,
+                grid,
+                cell_size=spec.cell_size,
+                player_angle=angle,
+                theme_idx=spec.theme_idx,
+            )
+            ticks_by_cat = {
+                "combat": 1800,
+                "navigation": 2100,
+                "exploration": 2800,
+                "progression": 3500,
+                "gauntlet": 4200,
+            }
+            return EnvSlotSpec(
+                wad=str(wad_path),
+                map_name="MAP01",
+                episode_ticks=ticks_by_cat.get(cat, 2100),
+                seed=ep_seed,
+            )
 
         pool = self.registry.filter(
             categories=list(cats),
@@ -192,7 +250,6 @@ class CurriculumScheduler:
             raise RuntimeError("No validated training maps found in MapRegistry")
 
         entry: MapEntry = pool[int(self.rng.integers(0, len(pool)))]
-        ep_seed = int(self.rng.integers(0, 2**31 - 1)) if self.cfg.randomize_episode_seeds else slot_idx
         return EnvSlotSpec(
             wad=entry.wad_path,
             map_name=entry.map_name,

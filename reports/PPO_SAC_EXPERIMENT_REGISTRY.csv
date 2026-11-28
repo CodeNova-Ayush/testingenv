@@ -1,0 +1,8 @@
+experiment_id,algorithm,status,seed,steps,wall_s,param_count,checkpoint_path,val_exit_rate,val_survival_rate,val_kills_mean,val_unique_cells,val_doors_opened,val_keys,test_exit_rate,test_survival_rate,test_kills_mean,test_unique_cells,test_doors_opened,test_keys,mean_latency_ms,p95_latency_ms
+PPO_Feedforward_16k,PPO,EXECUTED_SUCCESS,42,16384,69.0,224288,checkpoints/ppo/experiments/ppo_feedforward_16k_export.pt,0.0,0.7333,0.2667,16.33,0,0,0.0,0.7273,0.1818,17.18,0,0,1.037,1.098
+PPO_GRU_16k,PPO,EXECUTED_SUCCESS,42,16384,73.15,306848,checkpoints/ppo/experiments/ppo_gru_16k_export.pt,0.0,0.7333,0.4667,13.6,0,0,0.0,0.8182,0.3636,18.55,0,0,1.068,1.128
+PPO_GRU_RND_16k,PPO,EXECUTED_SUCCESS,42,16384,73.08,306848,checkpoints/ppo/experiments/ppo_gru_rnd_16k_export.pt,0.0,0.7333,0.4,12.67,0,0,0.0,0.8182,0.2727,15.45,0,0,1.07,1.125
+SAC_GRU_16k,SAC,EXECUTED_SUCCESS,42,16384,417.64,333035,checkpoints/sac/experiments/sac_gru_16k_export.pt,0.0667,0.6667,0.4667,9.73,0,0,0.0,0.8182,0.5455,13.45,0,0,0.867,0.922
+Baseline_Dev2_640,BASELINE,EXECUTED_SUCCESS,42,640,0.0,416224,checkpoints/ppo/previous/baseline_model.pt,0.0,0.6667,0.5333,4.4,0,0,0.0,0.9091,0.7273,5.18,0,0,0.283,0.318
+PPO_Prior_352k,PPO,EXECUTED_SUCCESS,42,352256,0.0,416224,checkpoints/ppo/previous/model_352256.pt,0.4,0.6,0.5333,34.53,6,0,0.2727,0.6364,0.6364,33.18,7,1,1.153,1.325
+PPO_DR_Polished_434k,PPO,EXECUTED_SUCCESS,42,434176,284.23,416224,checkpoints/ppo/best/ppo_champ_valbest.pt,0.4,0.8,0.6,29.53,2,0,0.1818,1.0,0.6364,33.64,0,0,1.144,1.296

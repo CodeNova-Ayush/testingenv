@@ -19,6 +19,7 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import functools
 import importlib
 import json
 import time
@@ -138,7 +139,7 @@ def run_training(cfg: TrainConfig) -> dict[str, Any]:
         init_specs,
         async_workers=cfg.async_workers,
         render_buffers=cfg.render_buffers,
-        reward_shaper_fn=lambda: DoomRewardShaper(reward_cfg),
+        reward_shaper_fn=functools.partial(DoomRewardShaper, reward_cfg),
         map_sampler=curriculum.sample_slot_spec,
     )
 

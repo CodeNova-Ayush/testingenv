@@ -70,7 +70,11 @@ class DoomAgent:
 
         obs_t = preprocess_obs_for_inference(observation, self.torch_device)
 
-        if hasattr(self.model, "step_logits"):
+        if hasattr(self.model, "step_action"):
+            act_t, next_state = self.model.step_action(obs_t, self._hidden_state, deterministic=self.deterministic)
+            act_tensor = act_t.squeeze(0)
+            logits = None
+        elif hasattr(self.model, "step_logits"):
             logits, next_state = self.model.step_logits(obs_t, self._hidden_state)
         else:
             out = self.model.forward_step(obs_t, self._hidden_state, deterministic=self.deterministic)
@@ -82,12 +86,13 @@ class DoomAgent:
         self._hidden_state = next_state
         self._step_count += 1
 
-        logits = torch.nan_to_num(logits, nan=0.0, posinf=10.0, neginf=-10.0)
-        if self.deterministic:
-            act_tensor = (logits.squeeze(0) > 0.0).to(torch.int8)
-        else:
-            probs = torch.sigmoid(logits.squeeze(0))
-            act_tensor = torch.bernoulli(probs).to(torch.int8)
+        if logits is not None:
+            logits = torch.nan_to_num(logits, nan=0.0, posinf=10.0, neginf=-10.0)
+            if self.deterministic:
+                act_tensor = (logits.squeeze(0) > 0.0).to(torch.int8)
+            else:
+                probs = torch.sigmoid(logits.squeeze(0))
+                act_tensor = torch.bernoulli(probs).to(torch.int8)
 
         action = act_tensor.detach().cpu().numpy().reshape(self.action_shape)
         action = np.where(action != 0, 1, 0).astype(np.int8)

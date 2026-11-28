@@ -222,3 +222,6 @@ _vizdoom.ini
 
 # Local validator / scorer artifacts
 *.lmp
+
+# Training checkpoints (large .pt bundles stay on Drive / local disk; export final weights to submission/weights/ via Git LFS)
+checkpoints/

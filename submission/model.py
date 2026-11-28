@@ -56,7 +56,7 @@ def preprocess_obs_for_inference(obs: dict[str, Any], device: torch.device) -> d
     vitals[8:14] = np.clip(raw_vitals[8:14], 0.0, 1.0)
     vitals[14:17] = np.clip(raw_vitals[14:17] / 20.0, -5.0, 5.0)
 
-    return {
+    out: dict[str, torch.Tensor] = {
         "ray_distance": torch.as_tensor(ray_dist, device=device).unsqueeze(0),
         "ray_hit_type": torch.as_tensor(ray_hit, device=device).unsqueeze(0),
         "entity_features": torch.as_tensor(ent_feat, device=device).unsqueeze(0),
@@ -64,6 +64,17 @@ def preprocess_obs_for_inference(obs: dict[str, Any], device: torch.device) -> d
         "entity_mask": torch.as_tensor(ent_mask, device=device).unsqueeze(0),
         "vitals": torch.as_tensor(vitals, device=device).unsqueeze(0),
     }
+    if "rgb" in obs and obs["rgb"] is not None:
+        rgb = np.asarray(obs["rgb"], dtype=np.uint8)
+        if rgb.ndim == 3:
+            rgb_chw = np.ascontiguousarray(np.transpose(rgb, (2, 0, 1)).astype(np.float32) / 255.0)
+            out["rgb"] = torch.as_tensor(rgb_chw, device=device).unsqueeze(0)
+    if "depth" in obs and obs["depth"] is not None:
+        depth = np.asarray(obs["depth"], dtype=np.uint8)
+        if depth.ndim == 2:
+            depth_chw = np.ascontiguousarray(depth[None, :, :].astype(np.float32) / 255.0)
+            out["depth"] = torch.as_tensor(depth_chw, device=device).unsqueeze(0)
+    return out
 
 
 class InferenceRecurrentPolicy(nn.Module):
@@ -168,7 +179,16 @@ def load_inference_policy(
         raise RuntimeError(f"Empty or invalid state_dict in {weight_file}")
     arch = meta.get("architecture", "dev2_baseline_gru")
 
-    if arch != "dev2_baseline_gru":
+    if arch == "doom_mind_discrete_sac_v1":
+        try:
+            sac_mod = importlib.import_module("models.sac_networks")
+            if hasattr(sac_mod, "build_inference_model"):
+                model = sac_mod.build_inference_model(meta, state_dict, device)
+                model.eval()
+                return model, meta
+        except ImportError:
+            pass
+    elif arch != "dev2_baseline_gru":
         try:
             ac_mod = importlib.import_module("models.actor_critic")
             if hasattr(ac_mod, "build_inference_model"):
